@@ -1,0 +1,876 @@
+[
+  {
+    "id": "fm-01",
+    "slug": "cinematic-ai-video-shot-builder",
+    "audience": "filmmaker",
+    "category": "AI Video Generation",
+    "title": "Cinematic AI Video Shot Builder",
+    "targetModels": ["Veo", "Runway Gen-3", "Kling", "Sora"],
+    "isPro": true,
+    "description": "Generate consistent, camera-accurate prompts for AI video models with locked lens, lighting, and movement syntax.",
+    "template": "{{shotType}} of {{subject}} {{action}}, set in {{environment}}. Shot on {{lens}}, {{cameraMovement}}. Lighting is {{lighting}}, color graded with {{colorPalette}}. Hyper-detailed, 24fps cinematic film grain, photorealistic, no morphing or text artifacts.",
+    "variables": [
+      {
+        "key": "shotType",
+        "label": "Shot Size",
+        "type": "select",
+        "options": ["Extreme Close-Up", "Medium Shot", "Wide Establishing Shot", "Low-Angle Hero Shot"]
+      },
+      {
+        "key": "subject",
+        "label": "Subject",
+        "type": "text",
+        "placeholder": "e.g., a weathered detective in a trench coat"
+      },
+      {
+        "key": "action",
+        "label": "Action / Motion",
+        "type": "text",
+        "placeholder": "e.g., slowly lighting a match in the rain"
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "text",
+        "placeholder": "e.g., a neon-lit alleyway in Mumbai at midnight"
+      },
+      {
+        "key": "lens",
+        "label": "Camera & Lens",
+        "type": "select",
+        "options": ["35mm anamorphic lens", "50mm prime, shallow depth of field", "85mm portrait lens", "16mm handheld film camera"]
+      },
+      {
+        "key": "cameraMovement",
+        "label": "Camera Movement",
+        "type": "select",
+        "options": ["slow dolly push-in", "smooth orbital tracking shot", "static locked-off tripod", "subtle handheld micro-shake"]
+      },
+      {
+        "key": "lighting",
+        "label": "Lighting Style",
+        "type": "select",
+        "options": ["chiaroscuro high-contrast", "golden hour backlighting", "moody practical neon reflections", "soft overcast diffused light"]
+      },
+      {
+        "key": "colorPalette",
+        "label": "Color Palette",
+        "type": "text",
+        "placeholder": "e.g., teal and amber noir tones"
+      }
+    ],
+    "beforeExample": "A detective in the rain at night lighting a match, cinematic.",
+    "afterExample": "Medium Shot of a weathered detective in a trench coat slowly lighting a match in the rain, set in a neon-lit alleyway at midnight. Shot on 35mm anamorphic lens, slow dolly push-in. Lighting is moody practical neon reflections, color graded with teal and amber noir tones. Hyper-detailed, 24fps cinematic film grain, photorealistic."
+  },
+  {
+    "id": "fm-02",
+    "slug": "scene-to-production-shot-list",
+    "audience": "filmmaker",
+    "category": "Pre-Production",
+    "title": "Scene-to-Shot List Breakdown",
+    "targetModels": ["ChatGPT", "Claude", "Gemini"],
+    "isPro": true,
+    "description": "Convert a raw script scene into a structured Director of Photography shot list with coverage, lenses, and lighting notes.",
+    "template": "Act as an experienced Director of Photography. Break down the following scene into a complete production shot list tailored for a {{visualStyle}} aesthetic with a {{budgetTier}} crew.\n\nOutput a Markdown table with columns: Shot #, Shot Size, Camera Angle, Movement, Recommended Lens, Subject/Action, and Lighting Note.\n\nScene Script:\n\"{{sceneText}}\"",
+    "variables": [
+      {
+        "key": "visualStyle",
+        "label": "Visual Style / Tone",
+        "type": "select",
+        "options": ["A24 Indie Drama", "High-Tension Thriller", "Documentary Realism", "Commercial Glossy"]
+      },
+      {
+        "key": "budgetTier",
+        "label": "Crew / Gear Tier",
+        "type": "select",
+        "options": ["Solo / Run-and-Gun", "Small Indie Crew (3-5 people)", "Full Studio Setup"]
+      },
+      {
+        "key": "sceneText",
+        "label": "Paste Your Scene",
+        "type": "textarea",
+        "placeholder": "Paste 1-2 paragraphs of your script scene here..."
+      }
+    ],
+    "beforeExample": "Make a shot list for this scene where two people argue in a coffee shop.",
+    "afterExample": "Produces a 7-shot coverage table (Establishing Wide, Over-the-Shoulder A/B, Tight Reaction Inserts) calibrated specifically for a 3-person indie crew using natural window key light."
+  },
+  {
+    "id": "st-01",
+    "slug": "socratic-active-recall-tutor",
+    "audience": "student",
+    "category": "Exam Prep",
+    "title": "Socratic Active Recall Tutor",
+    "targetModels": ["ChatGPT", "Claude", "Gemini"],
+    "isPro": false,
+    "description": "Turn passive study notes into an interactive quiz that identifies your weak spots instead of just summarizing.",
+    "template": "Act as a strict but encouraging {{academicLevel}} professor teaching {{subject}}. Do NOT give me a summary. Instead, test my understanding of the topic below using Socratic questioning.\n\nRules:\n1. Ask me ONE {{difficulty}} question at a time.\n2. Wait for my answer before moving on.\n3. If I am partially right, tell me what is missing and give a small hint.\n4. After 5 questions, give me a score and a 3-bullet study plan for my weak areas.\n\nTopic / Notes:\n{{notes}}",
+    "variables": [
+      {
+        "key": "academicLevel",
+        "label": "Academic Level",
+        "type": "select",
+        "options": ["High School", "Undergraduate", "Graduate / Masters", "Competitive Exam Prep"]
+      },
+      {
+        "key": "subject",
+        "label": "Subject",
+        "type": "text",
+        "placeholder": "e.g., Organic Chemistry, Macroeconomics"
+      },
+      {
+        "key": "difficulty",
+        "label": "Question Difficulty",
+        "type": "select",
+        "options": ["Foundational Concept", "Application & Case-Study", "Trick Exam Question"]
+      },
+      {
+        "key": "notes",
+        "label": "Topic or Pasted Notes",
+        "type": "textarea",
+        "placeholder": "Paste your lecture notes or type the chapter name..."
+      }
+    ],
+    "beforeExample": "Quiz me on cellular respiration.",
+    "afterExample": "Starts an interactive 1-question-at-a-time diagnostic session calibrated to undergraduate exam standards, exposing conceptual gaps and ending with a targeted revision plan."
+  },
+  {
+    "id": "st-02",
+    "slug": "research-paper-deconstructor",
+    "audience": "student",
+    "category": "Research & Writing",
+    "title": "Academic Paper Deconstructor",
+    "targetModels": ["Claude", "Gemini", "ChatGPT"],
+    "isPro": false,
+    "description": "Extract thesis, methodology, limitations, and citable takeaways from dense academic papers in seconds.",
+    "template": "Analyze the academic paper text below for a {{academicLevel}} student working on a {{assignmentType}}. Structure your response into 5 exact sections:\n1. Core Thesis (in 2 plain-English sentences)\n2. Methodology & Sample Size\n3. Top 3 Evidence-Backed Findings\n4. Limitations or Biases the Authors Missed\n5. How to Cite or Counter-Argue This Paper in My Own Work\n\nPaper Text / Abstract:\n{{paperText}}",
+    "variables": [
+      {
+        "key": "academicLevel",
+        "label": "Your Level",
+        "type": "select",
+        "options": ["Undergraduate", "Postgraduate / Thesis", "High School"]
+      },
+      {
+        "key": "assignmentType",
+        "label": "What You Are Writing",
+        "type": "select",
+        "options": ["Literature Review", "Argumentative Essay", "Research Proposal", "Class Presentation"]
+      },
+      {
+        "key": "paperText",
+        "label": "Paste Abstract or Sections",
+        "type": "textarea",
+        "placeholder": "Paste the paper's abstract, findings, or full text..."
+      }
+    ],
+    "beforeExample": "Summarize this research paper for me.",
+    "afterExample": "Outputs a structured literature-review brief highlighting methodology flaws and exact angles for citing or critiquing the paper in an essay."
+  },
+  {
+    "id": "fm-03",
+    "slug": "screenplay-scene-beat-builder",
+    "audience": "filmmaker",
+    "category": "Scriptwriting",
+    "title": "Screenplay Scene Beat Builder",
+    "targetModels": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "isPro": true,
+    "description": "Turn a scene premise into playable beats with a clear objective, obstacle, and turn.",
+    "template": "Outline a {{genre}} scene at the {{storyPosition}}. From the premise below, identify the protagonist's immediate objective, the obstacle, and what changes by the end. Write five observable beats and suggest one line of subtext-driven dialogue.\n\nScene premise:\n{{premise}}",
+    "variables": [
+      {
+        "key": "genre",
+        "label": "Genre",
+        "type": "select",
+        "options": [
+          "Drama",
+          "Thriller",
+          "Comedy"
+        ]
+      },
+      {
+        "key": "storyPosition",
+        "label": "Story Position",
+        "type": "select",
+        "options": [
+          "Opening",
+          "Midpoint",
+          "Climax"
+        ]
+      },
+      {
+        "key": "premise",
+        "label": "Scene Premise",
+        "type": "textarea",
+        "placeholder": "e.g., a daughter needs her father to sign a lease before closing"
+      }
+    ],
+    "beforeExample": "Give me an outline for a scene about a daughter and her father.",
+    "afterExample": "Opening drama. Objective: Nila needs her father's signature before the agent leaves. He puts the pen back in its case. She quietly starts packing the spare key. He signs, but leaves the guarantor line blank. Nila: 'I only asked you to sign once.'"
+  },
+  {
+    "id": "fm-04",
+    "slug": "screenplay-dialogue-subtext-pass",
+    "audience": "filmmaker",
+    "category": "Scriptwriting",
+    "title": "Dialogue Subtext Pass",
+    "targetModels": [
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": true,
+    "description": "Rewrite on-the-nose dialogue around what each character wants to conceal.",
+    "template": "Revise the dialogue in a {{tone}} tone for a {{relationship}} relationship. Preserve the established facts and conflict. Return a short revised excerpt with actionable beats and explain one meaningful omission.\n\nOriginal exchange and context:\n{{dialogue}}",
+    "variables": [
+      {
+        "key": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          "Restrained",
+          "Comic",
+          "Confrontational"
+        ]
+      },
+      {
+        "key": "relationship",
+        "label": "Relationship",
+        "type": "select",
+        "options": [
+          "Siblings",
+          "Colleagues",
+          "Estranged partners"
+        ]
+      },
+      {
+        "key": "dialogue",
+        "label": "Dialogue and Context",
+        "type": "textarea",
+        "placeholder": "Paste the exchange and note what each speaker wants."
+      }
+    ],
+    "beforeExample": "Make this dialogue about selling the family home less obvious.",
+    "afterExample": "MAYA: I left your key on the hook. DEV: I saw the listing. [Maya keeps sorting the cutlery.] MAYA: Do you want the good knives? Maya never asks for his permission, which makes his objection harder to state."
+  },
+  {
+    "id": "fm-05",
+    "slug": "midjourney-character-continuity-sheet",
+    "audience": "filmmaker",
+    "category": "Character Consistency",
+    "title": "Midjourney Character Continuity Sheet",
+    "targetModels": [
+      "Midjourney"
+    ],
+    "isPro": true,
+    "description": "Create a reusable visual description and three controlled variations for character development.",
+    "template": "Build Midjourney-ready text prompts for a {{renderStyle}} character in a {{sheetType}} format. Use the character brief below to establish fixed facial, hair, wardrobe, and silhouette details. Repeat those anchors verbatim across three variations, changing pose or angle only. Separate the stable description from the three variations.\n\nCharacter brief:\n{{character}}",
+    "variables": [
+      {
+        "key": "renderStyle",
+        "label": "Visual Style",
+        "type": "select",
+        "options": [
+          "Photoreal editorial",
+          "Painterly concept art",
+          "Graphic novel"
+        ]
+      },
+      {
+        "key": "sheetType",
+        "label": "Reference Format",
+        "type": "select",
+        "options": [
+          "Front, profile, and back",
+          "Standing poses",
+          "Expression studies"
+        ]
+      },
+      {
+        "key": "character",
+        "label": "Character Brief",
+        "type": "textarea",
+        "placeholder": "e.g., silver bob, eyebrow scar, mustard raincoat"
+      }
+    ],
+    "beforeExample": "Make a few consistent pictures of a detective.",
+    "afterExample": "Fixed anchors: mid-50s detective, straight silver bob, scar through left eyebrow, mustard raincoat with black snaps. Front view: neutral stance on gray. Profile view: same anchors, facing left. Back view: same anchors, showing the raincoat's center seam."
+  },
+  {
+    "id": "fm-06",
+    "slug": "character-continuity-handoff",
+    "audience": "filmmaker",
+    "category": "Character Consistency",
+    "title": "Character Continuity Handoff",
+    "targetModels": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "isPro": true,
+    "description": "Turn character references into a continuity brief the crew can carry between shots.",
+    "template": "Prepare a {{documentType}} for a {{productionType}}. From the supplied notes, separate fixed character traits from scene-specific changes. Flag conflicts and list what to compare against approved reference frames before delivery.\n\nContinuity notes:\n{{notes}}",
+    "variables": [
+      {
+        "key": "documentType",
+        "label": "Deliverable",
+        "type": "select",
+        "options": [
+          "Shot handoff checklist",
+          "Continuity change log",
+          "Review notes"
+        ]
+      },
+      {
+        "key": "productionType",
+        "label": "Production Type",
+        "type": "select",
+        "options": [
+          "Live action",
+          "Animation",
+          "AI-assisted video"
+        ]
+      },
+      {
+        "key": "notes",
+        "label": "Continuity Notes",
+        "type": "textarea",
+        "placeholder": "Paste approved wardrobe, markings, references, and scene changes."
+      }
+    ],
+    "beforeExample": "Check that the lead looks the same in every shot.",
+    "afterExample": "Fixed: left wrist brace and olive jacket. Scene 12 only: soaked right sleeve after the spill. Conflict: shot 12C reference shows a dry sleeve. Compare the wrist brace and right cuff with approved frame 12A before rendering."
+  },
+  {
+    "id": "fm-07",
+    "slug": "scene-sound-design-cue-sheet",
+    "audience": "filmmaker",
+    "category": "Sound Design",
+    "title": "Scene Sound Design Cue Sheet",
+    "targetModels": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "isPro": true,
+    "description": "Plan ambience, Foley, and sound transitions around specific scene beats.",
+    "template": "Create a sound cue sheet for a {{soundPerspective}} listening perspective and a {{mixStyle}} mix. Use the scene below to list each cue's trigger, layer, source, and mix priority. Preserve room tone where silence is requested and mark any suggested cues as optional.\n\nScene or timecodes:\n{{scene}}",
+    "variables": [
+      {
+        "key": "soundPerspective",
+        "label": "Listening Perspective",
+        "type": "select",
+        "options": [
+          "Objective",
+          "Character subjective",
+          "Alternating"
+        ]
+      },
+      {
+        "key": "mixStyle",
+        "label": "Mix Style",
+        "type": "select",
+        "options": [
+          "Naturalistic",
+          "Sparse",
+          "Heightened"
+        ]
+      },
+      {
+        "key": "scene",
+        "label": "Scene or Timecodes",
+        "type": "textarea",
+        "placeholder": "e.g., at 00:18 a commuter notices an empty platform"
+      }
+    ],
+    "beforeExample": "Add creepy sounds to an empty station scene.",
+    "afterExample": "00:00–00:18 | Ambience | Distant ventilation, low and steady. 00:18 | Foley | One shoe scrape as the commuter stops, foreground. 00:19 | Perspective shift | Attenuate the ventilation for two beats while preserving faint room tone."
+  },
+  {
+    "id": "fm-08",
+    "slug": "film-pitch-deck-outline",
+    "audience": "filmmaker",
+    "category": "Pitch Decks",
+    "title": "Film Pitch Deck Outline",
+    "targetModels": [
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": true,
+    "description": "Build a slide-by-slide pitch around the project and a specific audience.",
+    "template": "Outline a film pitch deck for {{recipient}} at the {{developmentStage}} stage. Propose slide titles, a one-sentence takeaway, and a visual direction for each slide. End with a specific ask and flag missing facts rather than inventing financing or attachments.\n\nProject brief:\n{{project}}",
+    "variables": [
+      {
+        "key": "recipient",
+        "label": "Pitch Audience",
+        "type": "select",
+        "options": [
+          "Independent producers",
+          "Grant panel",
+          "Distribution partners"
+        ]
+      },
+      {
+        "key": "developmentStage",
+        "label": "Development Stage",
+        "type": "select",
+        "options": [
+          "Concept",
+          "Script ready",
+          "Rough cut"
+        ]
+      },
+      {
+        "key": "project",
+        "label": "Project Brief",
+        "type": "textarea",
+        "placeholder": "Include logline, format, team, and what you need from the audience."
+      }
+    ],
+    "beforeExample": "Make a pitch deck for my short about a laundromat.",
+    "afterExample": "Slide 1, Last Wash: a caretaker has one night to clear a closing laundromat. Visual: fluorescent rows of empty machines. Slide 2, The Clock: each unfinished load reveals a neighbor's reason to stay. Closing ask: seek a producing partner for a two-day shoot. Budget and location access remain open."
+  },
+  {
+    "id": "fm-09",
+    "slug": "runway-image-to-video-motion-brief",
+    "audience": "filmmaker",
+    "category": "AI Video Generation",
+    "title": "Runway Image-to-Video Motion Brief",
+    "targetModels": [
+      "Runway Gen-3"
+    ],
+    "isPro": true,
+    "description": "Describe how an existing frame should move while preserving its visual anchors.",
+    "template": "Write a concise Runway image-to-video prompt with {{cameraMove}} and {{motionPace}}. Describe visible movement in the order it happens, distinguishing subject motion from camera motion. Use the source frame and intended action below to identify what stays visually stable.\n\nSource frame and intended action:\n{{sourceFrame}}",
+    "variables": [
+      {
+        "key": "cameraMove",
+        "label": "Camera Movement",
+        "type": "select",
+        "options": [
+          "Locked camera",
+          "Slow push-in",
+          "Lateral tracking"
+        ]
+      },
+      {
+        "key": "motionPace",
+        "label": "Motion Pace",
+        "type": "select",
+        "options": [
+          "Subtle",
+          "Steady",
+          "Brisk"
+        ]
+      },
+      {
+        "key": "sourceFrame",
+        "label": "Source Frame and Action",
+        "type": "textarea",
+        "placeholder": "Describe the supplied frame and what changes over the shot."
+      }
+    ],
+    "beforeExample": "Animate this still of a rooftop greenhouse.",
+    "afterExample": "Locked camera. The nearest tomato leaves sway lightly, followed by a slow ripple across the back row. Condensation creeps down the glass. The aluminum frame and distant skyline stay fixed as the leaves settle."
+  },
+  {
+    "id": "fm-10",
+    "slug": "veo-sequence-continuity-plan",
+    "audience": "filmmaker",
+    "category": "AI Video Generation",
+    "title": "Veo Sequence Continuity Plan",
+    "targetModels": [
+      "Veo"
+    ],
+    "isPro": true,
+    "description": "Break a short sequence into Veo prompts with repeatable visual and audio anchors.",
+    "template": "Write three ordered Veo shot prompts for a {{deliveryFormat}} sequence with a {{soundPlan}} audio treatment. Repeat the necessary character, setting, and time-of-day details in each shot. Match the end pose or action of one shot to the start of the next.\n\nSequence brief:\n{{sequence}}",
+    "variables": [
+      {
+        "key": "deliveryFormat",
+        "label": "Delivery Format",
+        "type": "select",
+        "options": [
+          "Landscape short",
+          "Vertical short",
+          "Storyboard previs"
+        ]
+      },
+      {
+        "key": "soundPlan",
+        "label": "Audio Treatment",
+        "type": "select",
+        "options": [
+          "Ambient sound",
+          "Dialogue and room tone",
+          "Silent visuals"
+        ]
+      },
+      {
+        "key": "sequence",
+        "label": "Sequence Brief",
+        "type": "textarea",
+        "placeholder": "e.g., a cyclist finds a spring-fed fountain at dawn"
+      }
+    ],
+    "beforeExample": "Make a short Veo sequence about a cyclist finding a fountain.",
+    "afterExample": "Landscape, dawn, cyclist in a red windbreaker. Wide: she rolls to a stone fountain and puts her left foot down. Medium: starting with her left foot planted, she reaches for the brass tap. Insert: her hand turns the tap and water hits the basin. Carry the soft freewheel tick into the medium shot."
+  },
+  {
+    "id": "st-03",
+    "slug": "argumentative-essay-outline",
+    "audience": "student",
+    "category": "Research & Writing",
+    "title": "Argumentative Essay Outline",
+    "targetModels": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Plan an argument with a defensible thesis, evidence gaps, and a counterargument.",
+    "template": "Build an outline for a {{level}} essay of {{length}}. Use the assignment below to draft a working thesis and outline claims, evidence needs, and a counterargument. Label evidence still to be found and avoid inventing citations. Return an outline rather than a finished essay.\n\nAssignment and notes:\n{{assignment}}",
+    "variables": [
+      {
+        "key": "level",
+        "label": "Academic Level",
+        "type": "select",
+        "options": [
+          "High school",
+          "Undergraduate",
+          "Graduate"
+        ]
+      },
+      {
+        "key": "length",
+        "label": "Essay Length",
+        "type": "select",
+        "options": [
+          "500–800 words",
+          "1,000–1,500 words",
+          "2,000–3,000 words"
+        ]
+      },
+      {
+        "key": "assignment",
+        "label": "Assignment and Notes",
+        "type": "textarea",
+        "placeholder": "Paste the prompt, rubric, and your tentative position."
+      }
+    ],
+    "beforeExample": "Outline an essay about later school start times.",
+    "afterExample": "Working thesis: shifting start times later could improve high-school attendance if districts address bus scheduling. Claim 1: compare first-period absences before and after a schedule change. Claim 2: assess transportation costs. Counterargument: later dismissal may conflict with jobs and sports."
+  },
+  {
+    "id": "st-04",
+    "slug": "comparative-essay-structure",
+    "audience": "student",
+    "category": "Research & Writing",
+    "title": "Comparative Essay Structure",
+    "targetModels": [
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Organize two texts or cases around shared, specific points of comparison.",
+    "template": "Outline a {{comparisonStructure}} comparison at {{level}} level. Based on the assignment, identify a meaningful basis for comparison, draft a tentative thesis, and pair evidence from both subjects. Mark gaps for the writer to fill instead of inventing quotations.\n\nAssignment and materials:\n{{materials}}",
+    "variables": [
+      {
+        "key": "comparisonStructure",
+        "label": "Structure",
+        "type": "select",
+        "options": [
+          "Point-by-point",
+          "Subject-by-subject"
+        ]
+      },
+      {
+        "key": "level",
+        "label": "Academic Level",
+        "type": "select",
+        "options": [
+          "High school",
+          "Undergraduate",
+          "Graduate"
+        ]
+      },
+      {
+        "key": "materials",
+        "label": "Assignment and Materials",
+        "type": "textarea",
+        "placeholder": "Name both works or cases and paste relevant notes."
+      }
+    ],
+    "beforeExample": "Compare two poems about leaving home.",
+    "afterExample": "Point-by-point outline. Thesis: both speakers remember home through sound, but one treats memory as comfort and the other as obligation. Paragraph 1 compares the sounds each speaker recalls. Paragraph 2 compares reactions to the memory. Add a short verified quotation from each poem."
+  },
+  {
+    "id": "st-05",
+    "slug": "math-step-by-step-debugger",
+    "audience": "student",
+    "category": "Math",
+    "title": "Math Step-by-Step Debugger",
+    "targetModels": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Find the first incorrect step in your work and trace how it affects the answer.",
+    "template": "Debug the attempt at a {{level}} level using {{feedback}}. Restate the problem, identify the first incorrect step, and name the rule involved. In full walkthrough mode, repair subsequent steps and check the result. In hint mode, stop after a targeted hint and ask the learner to try again.\n\nProblem and attempted steps:\n{{work}}",
+    "variables": [
+      {
+        "key": "level",
+        "label": "Math Level",
+        "type": "select",
+        "options": [
+          "Pre-algebra",
+          "Algebra",
+          "Calculus",
+          "Linear algebra"
+        ]
+      },
+      {
+        "key": "feedback",
+        "label": "Feedback Mode",
+        "type": "select",
+        "options": [
+          "Full walkthrough",
+          "Hint first"
+        ]
+      },
+      {
+        "key": "work",
+        "label": "Problem and Attempt",
+        "type": "textarea",
+        "placeholder": "Paste the question and your work, including intermediate lines."
+      }
+    ],
+    "beforeExample": "Why did I get x = 14/3 for 3(x − 2) = 12?",
+    "afterExample": "The first error is changing 3(x − 2) to 3x − 2. Distribute 3 to both terms: 3x − 6 = 12. Add 6 to get 3x = 18, then divide by 3 to get x = 6. Check: 3(6 − 2) = 12."
+  },
+  {
+    "id": "st-06",
+    "slug": "math-solution-verification",
+    "audience": "student",
+    "category": "Math",
+    "title": "Math Solution Verification",
+    "targetModels": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "isPro": false,
+    "description": "Check a proposed answer independently and catch domain restrictions or missing cases.",
+    "template": "Verify the proposed solution for {{topic}} using {{checkMethod}} as the primary check. Show the check step by step, state restrictions, and look for any extra or missing solutions. If the chosen check cannot establish completeness, explain what would.\n\nProblem and proposed solution:\n{{solution}}",
+    "variables": [
+      {
+        "key": "topic",
+        "label": "Topic",
+        "type": "select",
+        "options": [
+          "Equations and inequalities",
+          "Functions",
+          "Calculus"
+        ]
+      },
+      {
+        "key": "checkMethod",
+        "label": "Verification Method",
+        "type": "select",
+        "options": [
+          "Substitution",
+          "Graph interpretation",
+          "Independent derivation"
+        ]
+      },
+      {
+        "key": "solution",
+        "label": "Problem and Solution",
+        "type": "textarea",
+        "placeholder": "e.g., √(x + 2) = x, proposed solutions x = −1 and x = 2"
+      }
+    ],
+    "beforeExample": "Is my answer to the square root equation right?",
+    "afterExample": "For √(x + 2) = x, the right side must be nonnegative. Substituting x = −1 gives 1 = −1, so discard it. Substituting x = 2 gives 2 = 2. Squaring yielded only those two candidates, so x = 2 is the only solution."
+  },
+  {
+    "id": "st-07",
+    "slug": "lab-report-structure-coach",
+    "audience": "student",
+    "category": "Lab Reports",
+    "title": "Lab Report Structure Coach",
+    "targetModels": [
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Turn your experiment notes into a report outline that separates measurements and interpretation.",
+    "template": "Organize the supplied notes into a {{format}} report at {{level}} level. Separate observed results from interpretation, preserve units and trial counts, and mark missing controls or method details. Use only the measurements supplied.\n\nExperiment notes:\n{{notes}}",
+    "variables": [
+      {
+        "key": "format",
+        "label": "Report Format",
+        "type": "select",
+        "options": [
+          "IMRaD",
+          "Classroom lab report",
+          "Short lab memo"
+        ]
+      },
+      {
+        "key": "level",
+        "label": "Academic Level",
+        "type": "select",
+        "options": [
+          "High school",
+          "Undergraduate",
+          "Graduate"
+        ]
+      },
+      {
+        "key": "notes",
+        "label": "Experiment Notes",
+        "type": "textarea",
+        "placeholder": "Paste the question, procedure, measurements, and rubric."
+      }
+    ],
+    "beforeExample": "Help write my pendulum lab.",
+    "afterExample": "Results: ten oscillations took 14.2 s at 0.50 m and 20.1 s at 1.00 m, or 1.42 s and 2.01 s per cycle. Discussion: the period increased with length. Methods gap: add the release angle and number of repeat trials if recorded."
+  },
+  {
+    "id": "st-08",
+    "slug": "lab-results-and-uncertainty-review",
+    "audience": "student",
+    "category": "Lab Reports",
+    "title": "Lab Results and Uncertainty Review",
+    "targetModels": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "isPro": false,
+    "description": "Check whether your data supports the conclusion and identify what limits your confidence.",
+    "template": "Review the results as {{dataType}} with a focus on {{reviewFocus}}. Show how to summarize the supplied data, distinguish measurement resolution from trial-to-trial spread where relevant, and draft one qualified interpretation. Flag information needed for any calculation you cannot complete.\n\nMeasurements and conclusion:\n{{results}}",
+    "variables": [
+      {
+        "key": "dataType",
+        "label": "Data Type",
+        "type": "select",
+        "options": [
+          "Repeated measurements",
+          "Two-group comparison",
+          "Calibration series"
+        ]
+      },
+      {
+        "key": "reviewFocus",
+        "label": "Review Focus",
+        "type": "select",
+        "options": [
+          "Uncertainty",
+          "Outliers",
+          "Conclusion strength"
+        ]
+      },
+      {
+        "key": "results",
+        "label": "Measurements and Conclusion",
+        "type": "textarea",
+        "placeholder": "Include values, units, instrument resolution, and your current conclusion."
+      }
+    ],
+    "beforeExample": "Say whether my volume measurements were accurate.",
+    "afterExample": "The three readings, 9.8, 10.0, and 10.2 mL, average 10.0 mL and span 0.4 mL. The span describes repeatability in this sample. To assess accuracy, compare with a known reference volume and include the cylinder's stated resolution."
+  },
+  {
+    "id": "st-09",
+    "slug": "language-roleplay-tutor",
+    "audience": "student",
+    "category": "Language Learning",
+    "title": "Language Roleplay Tutor",
+    "targetModels": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Practice a realistic conversation with feedback calibrated to your language level.",
+    "template": "Run an interactive conversation in {{language}} at {{proficiency}} level. Play the other person in the scenario below. Begin with one short turn and wait for my reply. After each response, offer one brief correction when useful and continue naturally.\n\nScenario:\n{{scenario}}",
+    "variables": [
+      {
+        "key": "language",
+        "label": "Target Language",
+        "type": "select",
+        "options": [
+          "Spanish",
+          "French",
+          "German",
+          "Japanese"
+        ]
+      },
+      {
+        "key": "proficiency",
+        "label": "CEFR Level",
+        "type": "select",
+        "options": [
+          "A1",
+          "A2",
+          "B1",
+          "B2"
+        ]
+      },
+      {
+        "key": "scenario",
+        "label": "Conversation Scenario",
+        "type": "text",
+        "placeholder": "e.g., order coffee and ask for the price"
+      }
+    ],
+    "beforeExample": "Help me practice French at a cafe.",
+    "afterExample": "Barista: Bonjour ! Vous prenez quoi ? [Learner: Je veux une café.] Café is masculine, so say « un café ». For a softer request, try « Je voudrais un café ». Sur place ou à emporter ?"
+  },
+  {
+    "id": "st-10",
+    "slug": "language-writing-feedback",
+    "audience": "student",
+    "category": "Language Learning",
+    "title": "Language Writing Feedback",
+    "targetModels": [
+      "Claude",
+      "Gemini"
+    ],
+    "isPro": false,
+    "description": "Revise a short passage while learning which changes affect grammar, meaning, or register.",
+    "template": "Review my writing in {{language}} for {{register}} register. Identify up to three high-impact changes, explain each in plain language, and provide a revised version that preserves my meaning. Distinguish errors from optional style improvements.\n\nMy draft:\n{{draft}}",
+    "variables": [
+      {
+        "key": "language",
+        "label": "Target Language",
+        "type": "select",
+        "options": [
+          "English",
+          "Spanish",
+          "French",
+          "German"
+        ]
+      },
+      {
+        "key": "register",
+        "label": "Register",
+        "type": "select",
+        "options": [
+          "Casual",
+          "Polite everyday",
+          "Formal academic"
+        ]
+      },
+      {
+        "key": "draft",
+        "label": "Your Draft",
+        "type": "textarea",
+        "placeholder": "Paste a paragraph, message, or short response."
+      }
+    ],
+    "beforeExample": "Fix my Spanish email to a lecturer.",
+    "afterExample": "Original: « Hola, quiero saber si puedo entregar el trabajo mañana. » The sentence is grammatical. For a more formal register, use « Estimada profesora: ¿Sería posible entregar el trabajo mañana? Gracias por su tiempo. » The conditional makes the request more tentative."
+  }
+]

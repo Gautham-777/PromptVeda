@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: dark;
+}
+
+.theme {
+  --accent: var(--color-amber-300);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 27%, transparent);
+}
+
+.theme[data-audience="student"] {
+  --accent: var(--color-indigo-300);
+}
+
+.hero-glow {
+  background-image: radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 68%);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent, var(--color-amber-300));
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
